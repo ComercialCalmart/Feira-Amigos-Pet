@@ -31,10 +31,10 @@ body {
 .page-header {
   background: var(--black);
   color: var(--white);
-  padding: 48px 64px 44px;
+  padding: 52px 64px 48px;
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 32px;
   position: relative;
   overflow: hidden;
 }
@@ -80,10 +80,10 @@ body {
 .container {
   max-width: 880px;
   margin: 0 auto;
-  padding: 48px 40px 80px;
+  padding: 56px 40px 96px;
   display: flex;
   flex-direction: column;
-  gap: 32px;
+  gap: 24px;
 }
 
 /* ── SECTION ─────────────────────────────────────── */
@@ -100,7 +100,7 @@ body {
   font-weight: 700;
   letter-spacing: 4px;
   text-transform: uppercase;
-  padding: 11px 24px;
+  padding: 14px 26px;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -112,7 +112,7 @@ body {
   font-size: 9px;
   letter-spacing: 1px;
 }
-.section-body { padding: 28px 24px; }
+.section-body { padding: 32px 28px; }
 
 /* ── TABELA DE FAIXAS ───────────────────────────── */
 .tiers-table-wrap {
@@ -130,12 +130,12 @@ body {
   text-transform: uppercase;
   color: #888;
   text-align: left;
-  padding: 0 14px 14px;
+  padding: 0 14px 18px;
   border-bottom: 2px solid var(--black);
 }
 .tiers-table th.num, .tiers-table td.num { text-align: right; }
 .tiers-table td {
-  padding: 16px 14px;
+  padding: 20px 14px;
   border-bottom: 1px solid #eee;
   font-size: 14px;
 }
@@ -179,8 +179,8 @@ body {
 }
 
 .asterisk-note {
-  margin-top: 18px;
-  padding: 12px 16px;
+  margin-top: 22px;
+  padding: 14px 18px;
   background: #f8f8f8;
   border-left: 3px solid var(--black);
   font-size: 12px;
@@ -195,20 +195,20 @@ body {
   gap: 0;
 }
 .conditions-col {
-  padding: 4px 0;
+  padding: 0;
 }
 .conditions-col:first-child {
   border-right: 2px solid var(--black);
-  padding-right: 28px;
+  padding-right: 32px;
 }
 .conditions-col:last-child {
-  padding-left: 28px;
+  padding-left: 32px;
 }
 .cond-item {
   display: flex;
-  gap: 12px;
+  gap: 14px;
   align-items: flex-start;
-  padding: 14px 0;
+  padding: 16px 0;
   border-bottom: 1px solid #eee;
 }
 .cond-item:last-child { border-bottom: none; }
@@ -220,7 +220,7 @@ body {
   margin-top: 7px;
   flex-shrink: 0;
 }
-.cond-text { font-size: 13.5px; line-height: 1.5; }
+.cond-text { font-size: 14px; line-height: 1.6; }
 .cond-text strong { font-weight: 700; }
 
 /* ── PREMISSAS / FOOTNOTES ───────────────────────── */
@@ -249,10 +249,10 @@ body {
 .exclusive-banner {
   background: var(--black);
   color: var(--white);
-  padding: 20px 24px;
+  padding: 22px 28px;
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 18px;
   border-radius: var(--radius);
 }
 .exclusive-badge {
@@ -261,15 +261,15 @@ body {
   font-size: 10px;
   font-weight: 900;
   letter-spacing: 2px;
-  padding: 6px 12px;
+  padding: 7px 14px;
   border-radius: 2px;
   flex-shrink: 0;
   white-space: nowrap;
 }
 .exclusive-text {
-  font-size: 13px;
+  font-size: 13.5px;
   letter-spacing: 0.2px;
-  line-height: 1.5;
+  line-height: 1.6;
   opacity: 0.92;
 }
 .exclusive-text strong { font-weight: 900; }
@@ -302,8 +302,10 @@ body {
 
 @media print {
   .section, .exclusive-banner { break-inside: avoid; page-break-inside: avoid; }
-  .container { gap: 24px; padding-top: 36px; }
+  .container { padding-top: 36px; }
 }
+
+
 </style>
 </head>
 <body>
@@ -417,6 +419,8 @@ body {
         </div>
       </div>
     </div>
+
+
 
   </div>
 
