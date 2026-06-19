@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YOLOPET — Condições Gerais · Feira Amigos Pet</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;0,9..40,900&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --black:      #000000;
+  --white:      #FFFFFF;
+  --gray:       #E6E7E8;
+  --body-bg:    #F4F3F0;
+  --radius:     3px;
+  --font:       'DM Sans', Arial, sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--body-bg);
+  font-family: var(--font);
+  color: var(--black);
+  line-height: 1.5;
+  font-size: 14px;
+}
+
+/* ── HEADER ─────────────────────────────────────── */
+.page-header {
+  background: var(--black);
+  color: var(--white);
+  padding: 48px 64px 44px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  position: relative;
+  overflow: hidden;
+}
+.page-header::after {
+  content: 'YOLOPET';
+  position: absolute;
+  right: -20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 120px;
+  font-weight: 900;
+  letter-spacing: 8px;
+  color: rgba(255,255,255,0.04);
+  pointer-events: none;
+  white-space: nowrap;
+}
+.logo-mark svg { display: block; }
+.header-text h1 {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--white);
+  opacity: 0.5;
+  margin-bottom: 6px;
+}
+.header-text h2 {
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+.header-text p {
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  opacity: 0.4;
+  margin-top: 8px;
+}
+
+/* ── LAYOUT ─────────────────────────────────────── */
+.container {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 48px 40px 80px;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+/* ── SECTION ─────────────────────────────────────── */
+.section {
+  background: var(--white);
+  border: 2px solid var(--black);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.section-title {
+  background: var(--black);
+  color: var(--white);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  padding: 11px 24px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.section-title .tag {
+  background: rgba(255,255,255,0.15);
+  border-radius: 2px;
+  padding: 1px 7px;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+.section-body { padding: 28px 24px; }
+
+/* ── TABELA DE FAIXAS ───────────────────────────── */
+.tiers-table-wrap {
+  overflow-x: auto;
+}
+.tiers-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 520px;
+}
+.tiers-table th {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #888;
+  text-align: left;
+  padding: 0 14px 14px;
+  border-bottom: 2px solid var(--black);
+}
+.tiers-table th.num, .tiers-table td.num { text-align: right; }
+.tiers-table td {
+  padding: 16px 14px;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+.tiers-table tr:last-child td { border-bottom: none; }
+.tiers-table td.pedido {
+  font-weight: 900;
+  font-size: 16px;
+  letter-spacing: -0.3px;
+}
+.tiers-table td.frete {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+.frete-fob { color: #999; }
+.frete-cif {
+  color: var(--black);
+}
+.tiers-table td.desconto {
+  font-weight: 700;
+}
+.desconto-none { color: #bbb; }
+.tiers-table td.prazo {
+  font-family: 'Courier New', monospace;
+  font-size: 13px;
+}
+
+.parcelas {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.parcela-chip {
+  display: inline-block;
+  border: 1.5px solid var(--black);
+  border-radius: 2px;
+  padding: 2px 7px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.asterisk-note {
+  margin-top: 18px;
+  padding: 12px 16px;
+  background: #f8f8f8;
+  border-left: 3px solid var(--black);
+  font-size: 12px;
+  color: #555;
+  line-height: 1.7;
+}
+
+/* ── CONDIÇÕES GERAIS / GRID ─────────────────────── */
+.conditions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+}
+.conditions-col {
+  padding: 4px 0;
+}
+.conditions-col:first-child {
+  border-right: 2px solid var(--black);
+  padding-right: 28px;
+}
+.conditions-col:last-child {
+  padding-left: 28px;
+}
+.cond-item {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 0;
+  border-bottom: 1px solid #eee;
+}
+.cond-item:last-child { border-bottom: none; }
+.cond-bullet {
+  width: 6px;
+  height: 6px;
+  background: var(--black);
+  border-radius: 50%;
+  margin-top: 7px;
+  flex-shrink: 0;
+}
+.cond-text { font-size: 13.5px; line-height: 1.5; }
+.cond-text strong { font-weight: 700; }
+
+/* ── PREMISSAS / FOOTNOTES ───────────────────────── */
+.footnotes {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.footnote-item {
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  padding: 13px 0;
+  border-bottom: 1px solid #f0f0f0;
+}
+.footnote-item:last-child { border-bottom: none; }
+.footnote-mark {
+  font-size: 13px;
+  font-weight: 900;
+  flex-shrink: 0;
+  width: 18px;
+}
+.footnote-text { font-size: 13px; color: #333; line-height: 1.5; }
+
+/* ── EXCLUSIVE BANNER ─────────────────────────────── */
+.exclusive-banner {
+  background: var(--black);
+  color: var(--white);
+  padding: 20px 24px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-radius: var(--radius);
+}
+.exclusive-badge {
+  background: var(--white);
+  color: var(--black);
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 2px;
+  padding: 6px 12px;
+  border-radius: 2px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+.exclusive-text {
+  font-size: 13px;
+  letter-spacing: 0.2px;
+  line-height: 1.5;
+  opacity: 0.92;
+}
+.exclusive-text strong { font-weight: 900; }
+
+/* ── FOOTER ───────────────────────────────────────── */
+.page-footer {
+  text-align: center;
+  padding: 32px 40px 48px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #aaa;
+}
+
+@media (max-width: 640px) {
+  .page-header { padding: 32px 24px; }
+  .header-text h2 { font-size: 26px; letter-spacing: 2px; }
+  .conditions-grid { grid-template-columns: 1fr; }
+  .conditions-col:first-child {
+    border-right: none;
+    border-bottom: 2px solid var(--black);
+    padding-right: 0;
+    padding-bottom: 16px;
+    margin-bottom: 8px;
+  }
+  .conditions-col:last-child { padding-left: 0; }
+  .tiers-table { font-size: 12px; }
+  .tiers-table th, .tiers-table td { padding: 10px 8px; }
+}
+
+@media print {
+  .section, .exclusive-banner { break-inside: avoid; page-break-inside: avoid; }
+  .container { gap: 24px; padding-top: 36px; }
+}
+</style>
+</head>
+<body>
+
+  <div class="page-header">
+    <div class="logo-mark">
+      <svg width="56" height="56" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="64" height="64" rx="14" fill="white"/>
+        <path d="M13 13 L24 13 L32 24 L40 13 L51 13 L36 34 L36 52 L28 52 L28 34 Z" fill="black"/>
+        <circle cx="15" cy="52" r="4" fill="black"/>
+      </svg>
+    </div>
+    <div class="header-text">
+      <h1>Y O L O P E T</h1>
+      <h2>Condições Gerais</h2>
+      <p>Feira Amigos Pet</p>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <!-- Banner exclusividade -->
+    <div class="exclusive-banner">
+      <span class="exclusive-badge">EXCLUSIVO</span>
+      <span class="exclusive-text">Condições válidas <strong>exclusivamente para pedidos fechados durante a Feira Amigos Pet</strong>. Fora deste período, aplica-se a tabela comercial padrão.</span>
+    </div>
+
+    <!-- Tabela de faixas -->
+    <div class="section" id="faixas">
+      <div class="section-title">Faixas de Pedido <span class="tag">Frete · Desconto · Prazo</span></div>
+      <div class="section-body">
+        <div class="tiers-table-wrap">
+        <table class="tiers-table">
+          <thead>
+            <tr>
+              <th>Pedido</th>
+              <th>Frete</th>
+              <th class="num">Desconto Extra</th>
+              <th class="num">Prazo</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="pedido">R$ 1.500</td>
+              <td class="frete frete-fob">FOB (mínimo)</td>
+              <td class="desconto desconto-none num">—</td>
+              <td class="prazo num">—</td>
+            </tr>
+            <tr>
+              <td class="pedido">R$ 2.500</td>
+              <td class="frete frete-cif">CIF</td>
+              <td class="desconto desconto-none num">—</td>
+              <td class="prazo num">—</td>
+            </tr>
+            <tr>
+              <td class="pedido">R$ 5.000</td>
+              <td class="frete frete-cif">CIF</td>
+              <td class="desconto num">5%</td>
+              <td class="num"><div class="parcelas" style="justify-content:flex-end;"><span class="parcela-chip">30*</span></div></td>
+            </tr>
+            <tr>
+              <td class="pedido">R$ 15.000</td>
+              <td class="frete frete-cif">CIF</td>
+              <td class="desconto num">5%</td>
+              <td class="num"><div class="parcelas" style="justify-content:flex-end;"><span class="parcela-chip">30*</span><span class="parcela-chip">45*</span></div></td>
+            </tr>
+            <tr>
+              <td class="pedido">R$ 30.000</td>
+              <td class="frete frete-cif">CIF</td>
+              <td class="desconto num">10%</td>
+              <td class="num"><div class="parcelas" style="justify-content:flex-end;"><span class="parcela-chip">30*</span><span class="parcela-chip">45*</span><span class="parcela-chip">60*</span></div></td>
+            </tr>
+          </tbody>
+        </table>
+        </div>
+        <div class="asterisk-note">
+          * Prazos indicam <strong>parcelamento</strong> (ex.: pedido de R$ 15.000 → 50% em 30 dias + 50% em 45 dias). FOB = frete por conta do cliente. CIF = frete incluso, por conta da Calmart.
+        </div>
+      </div>
+    </div>
+
+    <!-- Condições gerais -->
+    <div class="section" id="condicoes">
+      <div class="section-title">Condições Gerais</div>
+      <div class="section-body">
+        <div class="conditions-grid">
+          <div class="conditions-col">
+            <div class="cond-item">
+              <span class="cond-bullet"></span>
+              <span class="cond-text">Condições válidas para <strong>clientes com 1+ ano</strong> de relacionamento com a Calmart.</span>
+            </div>
+            <div class="cond-item">
+              <span class="cond-bullet"></span>
+              <span class="cond-text"><strong>3% de desconto adicional</strong> para pagamento à vista via PIX.</span>
+            </div>
+            <div class="cond-item">
+              <span class="cond-bullet"></span>
+              <span class="cond-text">Descontos por CNPJ — <strong>grupos econômicos são avaliados à parte.</strong></span>
+            </div>
+          </div>
+          <div class="conditions-col">
+            <div class="cond-item">
+              <span class="cond-bullet"></span>
+              <span class="cond-text">Condições mantidas para <strong>pedidos menores dentro de 30 dias</strong> da feira.</span>
+            </div>
+            <div class="cond-item">
+              <span class="cond-bullet"></span>
+              <span class="cond-text">Limites e aprovação de prazo seguem a <strong>Política de Limite de Crédito</strong> vigente.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="page-footer">Calmart · Material de uso comercial interno</div>
+
+</body>
+</html>
