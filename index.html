@@ -6,6 +6,11 @@
 <title>YOLOPET — Condições Gerais · Feira Amigos Pet</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,700;0,9..40,900&display=swap" rel="stylesheet">
 <style>
+/* ============================================================
+   MOBILE FIRST: estes são os estilos BASE (telas pequenas).
+   Ajustes para telas maiores entram depois, via min-width.
+   ============================================================ */
+
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
@@ -25,68 +30,69 @@ body {
   color: var(--black);
   line-height: 1.5;
   font-size: 14px;
+  -webkit-text-size-adjust: 100%;
 }
 
 /* ── HEADER ─────────────────────────────────────── */
 .page-header {
   background: var(--black);
   color: var(--white);
-  padding: 52px 64px 48px;
+  padding: 28px 20px 26px;
   display: flex;
   align-items: center;
-  gap: 32px;
+  gap: 16px;
   position: relative;
   overflow: hidden;
 }
 .page-header::after {
   content: 'YOLOPET';
   position: absolute;
-  right: -20px;
+  right: -16px;
   top: 50%;
   transform: translateY(-50%);
-  font-size: 120px;
+  font-size: 64px;
   font-weight: 900;
-  letter-spacing: 8px;
+  letter-spacing: 4px;
   color: rgba(255,255,255,0.04);
   pointer-events: none;
   white-space: nowrap;
 }
-.logo-mark svg { display: block; }
+.logo-mark svg { display: block; width: 44px; height: 44px; }
 .header-text h1 {
-  font-size: 13px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 5px;
+  letter-spacing: 3px;
   text-transform: uppercase;
   color: var(--white);
   opacity: 0.5;
-  margin-bottom: 6px;
+  margin-bottom: 4px;
 }
 .header-text h2 {
-  font-size: 38px;
+  font-size: 22px;
   font-weight: 900;
-  letter-spacing: 4px;
+  letter-spacing: 1px;
   text-transform: uppercase;
-  line-height: 1.1;
+  line-height: 1.15;
 }
 .header-text p {
-  font-size: 11px;
-  letter-spacing: 3px;
+  font-size: 9px;
+  letter-spacing: 2px;
   text-transform: uppercase;
   opacity: 0.4;
-  margin-top: 8px;
+  margin-top: 6px;
 }
 
 /* ── LAYOUT ─────────────────────────────────────── */
 .container {
   max-width: 880px;
   margin: 0 auto;
-  padding: 56px 40px 96px;
+  padding: 20px 16px 56px;
   display: flex;
   flex-direction: column;
-  gap: 24px;
+  gap: 18px;
 }
 
-/* ── SECTION ─────────────────────────────────────── */
+/* ── SECTION (card genérico) ─────────────────────── */
 .section {
   background: var(--white);
   border: 2px solid var(--black);
@@ -96,74 +102,87 @@ body {
 .section-title {
   background: var(--black);
   color: var(--white);
-  font-size: 10px;
+  font-size: 9px;
   font-weight: 700;
-  letter-spacing: 4px;
+  letter-spacing: 2.5px;
   text-transform: uppercase;
-  padding: 14px 26px;
+  padding: 12px 16px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px;
+  row-gap: 4px;
 }
 .section-title .tag {
   background: rgba(255,255,255,0.15);
   border-radius: 2px;
-  padding: 1px 7px;
-  font-size: 9px;
-  letter-spacing: 1px;
+  padding: 2px 7px;
+  font-size: 8.5px;
+  letter-spacing: 0.5px;
 }
-.section-body { padding: 32px 28px; }
+.section-body { padding: 18px 16px; }
 
-/* ── TABELA DE FAIXAS ───────────────────────────── */
-.tiers-table-wrap {
-  overflow-x: auto;
+/* ── FAIXAS DE PEDIDO — cards no mobile, tabela no desktop ── */
+/* No mobile cada faixa é um cartão empilhado: mais fácil de ler */
+/* com o dedo do que rolar uma tabela na horizontal.            */
+.tiers-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
 }
-.tiers-table {
-  width: 100%;
-  border-collapse: collapse;
-  min-width: 520px;
+.tier-card {
+  border: 1.5px solid #e2e2e2;
+  border-radius: var(--radius);
+  padding: 14px;
 }
-.tiers-table th {
-  font-size: 10px;
-  font-weight: 700;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  color: #888;
-  text-align: left;
-  padding: 0 14px 18px;
-  border-bottom: 2px solid var(--black);
+.tier-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
 }
-.tiers-table th.num, .tiers-table td.num { text-align: right; }
-.tiers-table td {
-  padding: 20px 14px;
-  border-bottom: 1px solid #eee;
-  font-size: 14px;
-}
-.tiers-table tr:last-child td { border-bottom: none; }
-.tiers-table td.pedido {
+.tier-pedido {
   font-weight: 900;
-  font-size: 16px;
+  font-size: 19px;
   letter-spacing: -0.3px;
 }
-.tiers-table td.frete {
-  font-size: 11px;
+.tier-frete {
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 1.5px;
+  letter-spacing: 1.2px;
   text-transform: uppercase;
 }
 .frete-fob { color: #999; }
-.frete-cif {
-  color: var(--black);
+.frete-cif { color: var(--black); }
+.tier-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 10px;
+  border-top: 1px dashed #e2e2e2;
 }
-.tiers-table td.desconto {
+.tier-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.tier-stat-label {
+  font-size: 8.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #aaa;
+}
+.tier-stat-value {
+  font-size: 14px;
   font-weight: 700;
 }
 .desconto-none { color: #bbb; }
-.tiers-table td.prazo {
+.tier-prazo-value {
   font-family: 'Courier New', monospace;
-  font-size: 13px;
+  font-size: 12.5px;
 }
-
 .parcelas {
   display: flex;
   gap: 4px;
@@ -178,37 +197,30 @@ body {
   font-weight: 700;
 }
 
+/* Tabela tradicional: escondida no mobile, mostrada no desktop */
+.tiers-table-wrap { display: none; }
+
 .asterisk-note {
-  margin-top: 22px;
-  padding: 14px 18px;
+  margin-top: 14px;
+  padding: 12px 14px;
   background: #f8f8f8;
   border-left: 3px solid var(--black);
-  font-size: 12px;
+  font-size: 11.5px;
   color: #555;
-  line-height: 1.7;
+  line-height: 1.65;
 }
 
-/* ── CONDIÇÕES GERAIS / GRID ─────────────────────── */
+/* ── CONDIÇÕES GERAIS ────────────────────────────── */
 .conditions-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: 0;
-}
-.conditions-col {
-  padding: 0;
-}
-.conditions-col:first-child {
-  border-right: 2px solid var(--black);
-  padding-right: 32px;
-}
-.conditions-col:last-child {
-  padding-left: 32px;
 }
 .cond-item {
   display: flex;
-  gap: 14px;
+  gap: 12px;
   align-items: flex-start;
-  padding: 16px 0;
+  padding: 14px 0;
   border-bottom: 1px solid #eee;
 }
 .cond-item:last-child { border-bottom: none; }
@@ -220,56 +232,35 @@ body {
   margin-top: 7px;
   flex-shrink: 0;
 }
-.cond-text { font-size: 14px; line-height: 1.6; }
+.cond-text { font-size: 13.5px; line-height: 1.55; }
 .cond-text strong { font-weight: 700; }
-
-/* ── PREMISSAS / FOOTNOTES ───────────────────────── */
-.footnotes {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
-}
-.footnote-item {
-  display: flex;
-  gap: 12px;
-  align-items: baseline;
-  padding: 13px 0;
-  border-bottom: 1px solid #f0f0f0;
-}
-.footnote-item:last-child { border-bottom: none; }
-.footnote-mark {
-  font-size: 13px;
-  font-weight: 900;
-  flex-shrink: 0;
-  width: 18px;
-}
-.footnote-text { font-size: 13px; color: #333; line-height: 1.5; }
 
 /* ── EXCLUSIVE BANNER ─────────────────────────────── */
 .exclusive-banner {
   background: var(--black);
   color: var(--white);
-  padding: 22px 28px;
+  padding: 16px 18px;
   display: flex;
-  align-items: center;
-  gap: 18px;
+  flex-direction: column;
+  gap: 10px;
   border-radius: var(--radius);
 }
 .exclusive-badge {
   background: var(--white);
   color: var(--black);
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 900;
-  letter-spacing: 2px;
-  padding: 7px 14px;
+  letter-spacing: 1.5px;
+  padding: 6px 12px;
   border-radius: 2px;
   flex-shrink: 0;
   white-space: nowrap;
+  width: fit-content;
 }
 .exclusive-text {
-  font-size: 13.5px;
-  letter-spacing: 0.2px;
-  line-height: 1.6;
+  font-size: 12.5px;
+  letter-spacing: 0.1px;
+  line-height: 1.55;
   opacity: 0.92;
 }
 .exclusive-text strong { font-weight: 900; }
@@ -277,35 +268,116 @@ body {
 /* ── FOOTER ───────────────────────────────────────── */
 .page-footer {
   text-align: center;
-  padding: 32px 40px 48px;
-  font-size: 10px;
-  letter-spacing: 2px;
+  padding: 24px 20px 36px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
   text-transform: uppercase;
   color: #aaa;
 }
 
-@media (max-width: 640px) {
-  .page-header { padding: 32px 24px; }
-  .header-text h2 { font-size: 26px; letter-spacing: 2px; }
-  .conditions-grid { grid-template-columns: 1fr; }
-  .conditions-col:first-child {
-    border-right: none;
-    border-bottom: 2px solid var(--black);
-    padding-right: 0;
-    padding-bottom: 16px;
-    margin-bottom: 8px;
+/* ============================================================
+   TABLET — a partir de 600px começamos a dar mais respiro
+   e voltar o banner exclusivo para layout horizontal.
+   ============================================================ */
+@media (min-width: 600px) {
+  .page-header { padding: 40px 40px 36px; gap: 24px; }
+  .logo-mark svg { width: 52px; height: 52px; }
+  .header-text h1 { font-size: 12px; letter-spacing: 4px; }
+  .header-text h2 { font-size: 30px; letter-spacing: 2px; }
+  .header-text p { font-size: 10px; letter-spacing: 2.5px; }
+  .page-header::after { font-size: 90px; }
+
+  .container { padding: 32px 28px 72px; gap: 20px; }
+
+  .section-title { padding: 13px 22px; font-size: 10px; letter-spacing: 3px; }
+  .section-body { padding: 24px 22px; }
+
+  .exclusive-banner { flex-direction: row; align-items: center; padding: 18px 22px; gap: 16px; }
+  .exclusive-text { font-size: 13px; }
+
+  .conditions-grid { grid-template-columns: 1fr 1fr; }
+  .conditions-grid .cond-col-1 {
+    border-right: 2px solid var(--black);
+    padding-right: 24px;
   }
-  .conditions-col:last-child { padding-left: 0; }
-  .tiers-table { font-size: 12px; }
-  .tiers-table th, .tiers-table td { padding: 10px 8px; }
+  .conditions-grid .cond-col-2 { padding-left: 24px; }
+}
+
+/* ============================================================
+   DESKTOP — a partir de 760px trocamos os cartões de faixa
+   pela tabela tradicional, que aqui já cabe sem scroll.
+   ============================================================ */
+@media (min-width: 760px) {
+  .page-header { padding: 52px 64px 48px; gap: 32px; }
+  .logo-mark svg { width: 56px; height: 56px; }
+  .header-text h1 { font-size: 13px; letter-spacing: 5px; }
+  .header-text h2 { font-size: 38px; letter-spacing: 4px; }
+  .header-text p { font-size: 11px; letter-spacing: 3px; }
+  .page-header::after { font-size: 120px; }
+
+  .container { max-width: 880px; padding: 56px 40px 96px; gap: 24px; }
+
+  .section-title { padding: 14px 26px; font-size: 10px; letter-spacing: 4px; gap: 10px; }
+  .section-body { padding: 32px 28px; }
+
+  .exclusive-banner { padding: 22px 28px; gap: 18px; }
+  .exclusive-badge { font-size: 10px; padding: 7px 14px; }
+  .exclusive-text { font-size: 13.5px; line-height: 1.6; }
+
+  /* esconde os cartões, mostra a tabela */
+  .tiers-list { display: none; }
+  .tiers-table-wrap { display: block; overflow-x: auto; }
+  .tiers-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 520px;
+  }
+  .tiers-table th {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #888;
+    text-align: left;
+    padding: 0 14px 18px;
+    border-bottom: 2px solid var(--black);
+  }
+  .tiers-table th.num, .tiers-table td.num { text-align: right; }
+  .tiers-table td {
+    padding: 20px 14px;
+    border-bottom: 1px solid #eee;
+    font-size: 14px;
+  }
+  .tiers-table tr:last-child td { border-bottom: none; }
+  .tiers-table td.pedido {
+    font-weight: 900;
+    font-size: 16px;
+    letter-spacing: -0.3px;
+  }
+  .tiers-table td.frete {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .tiers-table td.desconto { font-weight: 700; }
+  .tiers-table td.prazo {
+    font-family: 'Courier New', monospace;
+    font-size: 13px;
+  }
+
+  .asterisk-note { margin-top: 22px; padding: 14px 18px; font-size: 12px; }
+
+  .cond-item { gap: 14px; padding: 16px 0; }
+  .cond-text { font-size: 14px; line-height: 1.6; }
 }
 
 @media print {
   .section, .exclusive-banner { break-inside: avoid; page-break-inside: avoid; }
   .container { padding-top: 36px; }
+  .tiers-list { display: none; }
+  .tiers-table-wrap { display: block; }
 }
-
-
 </style>
 </head>
 <body>
@@ -333,54 +405,145 @@ body {
       <span class="exclusive-text">Condições válidas <strong>exclusivamente para pedidos fechados durante a Feira Amigos Pet</strong>. Fora deste período, aplica-se a tabela comercial padrão.</span>
     </div>
 
-    <!-- Tabela de faixas -->
+    <!-- Faixas de pedido -->
     <div class="section" id="faixas">
       <div class="section-title">Faixas de Pedido <span class="tag">Frete · Desconto · Prazo</span></div>
       <div class="section-body">
-        <div class="tiers-table-wrap">
-        <table class="tiers-table">
-          <thead>
-            <tr>
-              <th>Pedido</th>
-              <th>Frete</th>
-              <th class="num">Desconto Extra</th>
-              <th class="num">Prazo</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="pedido">R$ 1.500</td>
-              <td class="frete frete-fob">FOB (mínimo)</td>
-              <td class="desconto desconto-none num">—</td>
-              <td class="prazo num">—</td>
-            </tr>
-            <tr>
-              <td class="pedido">R$ 2.500</td>
-              <td class="frete frete-cif">CIF</td>
-              <td class="desconto desconto-none num">—</td>
-              <td class="prazo num">—</td>
-            </tr>
-            <tr>
-              <td class="pedido">R$ 5.000</td>
-              <td class="frete frete-cif">CIF</td>
-              <td class="desconto num">5%</td>
-              <td class="num"><div class="parcelas" style="justify-content:flex-end;"><span class="parcela-chip">30*</span></div></td>
-            </tr>
-            <tr>
-              <td class="pedido">R$ 15.000</td>
-              <td class="frete frete-cif">CIF</td>
-              <td class="desconto num">5%</td>
-              <td class="num"><div class="parcelas" style="justify-content:flex-end;"><span class="parcela-chip">30*</span><span class="parcela-chip">45*</span></div></td>
-            </tr>
-            <tr>
-              <td class="pedido">R$ 30.000</td>
-              <td class="frete frete-cif">CIF</td>
-              <td class="desconto num">10%</td>
-              <td class="num"><div class="parcelas" style="justify-content:flex-end;"><span class="parcela-chip">30*</span><span class="parcela-chip">45*</span><span class="parcela-chip">60*</span></div></td>
-            </tr>
-          </tbody>
-        </table>
+
+        <!-- Versão mobile: cartões empilhados -->
+        <div class="tiers-list">
+          <div class="tier-card">
+            <div class="tier-card-top">
+              <span class="tier-pedido">R$ 1.500</span>
+              <span class="tier-frete frete-fob">FOB (mínimo)</span>
+            </div>
+            <div class="tier-card-bottom">
+              <div class="tier-stat">
+                <span class="tier-stat-label">Desconto</span>
+                <span class="tier-stat-value desconto-none">—</span>
+              </div>
+              <div class="tier-stat">
+                <span class="tier-stat-label">Prazo</span>
+                <span class="tier-stat-value tier-prazo-value">—</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tier-card">
+            <div class="tier-card-top">
+              <span class="tier-pedido">R$ 2.500</span>
+              <span class="tier-frete frete-cif">CIF</span>
+            </div>
+            <div class="tier-card-bottom">
+              <div class="tier-stat">
+                <span class="tier-stat-label">Desconto</span>
+                <span class="tier-stat-value desconto-none">—</span>
+              </div>
+              <div class="tier-stat">
+                <span class="tier-stat-label">Prazo</span>
+                <span class="tier-stat-value tier-prazo-value">—</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="tier-card">
+            <div class="tier-card-top">
+              <span class="tier-pedido">R$ 5.000</span>
+              <span class="tier-frete frete-cif">CIF</span>
+            </div>
+            <div class="tier-card-bottom">
+              <div class="tier-stat">
+                <span class="tier-stat-label">Desconto</span>
+                <span class="tier-stat-value">5%</span>
+              </div>
+              <div class="tier-stat">
+                <span class="tier-stat-label">Prazo</span>
+                <div class="parcelas"><span class="parcela-chip">30*</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tier-card">
+            <div class="tier-card-top">
+              <span class="tier-pedido">R$ 15.000</span>
+              <span class="tier-frete frete-cif">CIF</span>
+            </div>
+            <div class="tier-card-bottom">
+              <div class="tier-stat">
+                <span class="tier-stat-label">Desconto</span>
+                <span class="tier-stat-value">5%</span>
+              </div>
+              <div class="tier-stat">
+                <span class="tier-stat-label">Prazo</span>
+                <div class="parcelas"><span class="parcela-chip">30*</span><span class="parcela-chip">45*</span></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tier-card">
+            <div class="tier-card-top">
+              <span class="tier-pedido">R$ 30.000</span>
+              <span class="tier-frete frete-cif">CIF</span>
+            </div>
+            <div class="tier-card-bottom">
+              <div class="tier-stat">
+                <span class="tier-stat-label">Desconto</span>
+                <span class="tier-stat-value">10%</span>
+              </div>
+              <div class="tier-stat">
+                <span class="tier-stat-label">Prazo</span>
+                <div class="parcelas"><span class="parcela-chip">30*</span><span class="parcela-chip">45*</span><span class="parcela-chip">60*</span></div>
+              </div>
+            </div>
+          </div>
         </div>
+
+        <!-- Versão desktop: tabela tradicional -->
+        <div class="tiers-table-wrap">
+          <table class="tiers-table">
+            <thead>
+              <tr>
+                <th>Pedido</th>
+                <th>Frete</th>
+                <th class="num">Desconto Extra</th>
+                <th class="num">Prazo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="pedido">R$ 1.500</td>
+                <td class="frete frete-fob">FOB (mínimo)</td>
+                <td class="desconto desconto-none num">—</td>
+                <td class="prazo num">—</td>
+              </tr>
+              <tr>
+                <td class="pedido">R$ 2.500</td>
+                <td class="frete frete-cif">CIF</td>
+                <td class="desconto desconto-none num">—</td>
+                <td class="prazo num">—</td>
+              </tr>
+              <tr>
+                <td class="pedido">R$ 5.000</td>
+                <td class="frete frete-cif">CIF</td>
+                <td class="desconto num">5%</td>
+                <td class="num"><div class="parcelas" style="justify-content:flex-end;"><span class="parcela-chip">30*</span></div></td>
+              </tr>
+              <tr>
+                <td class="pedido">R$ 15.000</td>
+                <td class="frete frete-cif">CIF</td>
+                <td class="desconto num">5%</td>
+                <td class="num"><div class="parcelas" style="justify-content:flex-end;"><span class="parcela-chip">30*</span><span class="parcela-chip">45*</span></div></td>
+              </tr>
+              <tr>
+                <td class="pedido">R$ 30.000</td>
+                <td class="frete frete-cif">CIF</td>
+                <td class="desconto num">10%</td>
+                <td class="num"><div class="parcelas" style="justify-content:flex-end;"><span class="parcela-chip">30*</span><span class="parcela-chip">45*</span><span class="parcela-chip">60*</span></div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
         <div class="asterisk-note">
           * Prazos indicam <strong>parcelamento</strong> (ex.: pedido de R$ 15.000 → 50% em 30 dias + 50% em 45 dias). FOB = frete por conta do cliente. CIF = frete incluso, por conta da Calmart.
         </div>
@@ -392,7 +555,7 @@ body {
       <div class="section-title">Condições Gerais</div>
       <div class="section-body">
         <div class="conditions-grid">
-          <div class="conditions-col">
+          <div class="conditions-col cond-col-1">
             <div class="cond-item">
               <span class="cond-bullet"></span>
               <span class="cond-text">Condições válidas para <strong>clientes com 1+ ano</strong> de relacionamento com a Calmart.</span>
@@ -406,7 +569,7 @@ body {
               <span class="cond-text">Descontos por CNPJ — <strong>grupos econômicos são avaliados à parte.</strong></span>
             </div>
           </div>
-          <div class="conditions-col">
+          <div class="conditions-col cond-col-2">
             <div class="cond-item">
               <span class="cond-bullet"></span>
               <span class="cond-text">Condições mantidas para <strong>pedidos menores dentro de 30 dias</strong> da feira.</span>
@@ -419,8 +582,6 @@ body {
         </div>
       </div>
     </div>
-
-
 
   </div>
 
